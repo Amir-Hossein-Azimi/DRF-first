@@ -1,4 +1,5 @@
 from rest_framework import generics, permissions, status
+from rest_framework.views import APIView
 from rest_framework.response import Response
 
 from .models import Profile
@@ -35,3 +36,23 @@ class ProfileView(generics.RetrieveUpdateAPIView):
     def get_object(self):
         profile, _ = Profile.objects.get_or_create(user=self.request.user)
         return profile
+
+
+class APIRootView(APIView):
+    """Simple health check and list of the available API endpoints."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        return Response(
+            {
+                "message": "Bachelor project backend is running.",
+                "endpoints": {
+                    "register": "/api/register/",
+                    "login": "/api/login/",
+                    "token_refresh": "/api/token/refresh/",
+                    "profile": "/api/profile/",
+                    "admin": "/admin/",
+                },
+            }
+        )

@@ -15,6 +15,7 @@ Django REST Framework backend for the Android user-profile application.
 
 | Method | Endpoint | Authentication | Description |
 | --- | --- | --- | --- |
+| `GET` | `/` | No | Health check and endpoint list |
 | `POST` | `/api/register/` | No | Create a user account and profile |
 | `POST` | `/api/login/` | No | Log in and receive access/refresh tokens |
 | `POST` | `/api/token/refresh/` | No | Exchange a refresh token for a new access token |

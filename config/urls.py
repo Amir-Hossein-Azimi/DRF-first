@@ -3,7 +3,10 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
+from accounts.views import APIRootView
+
 urlpatterns = [
+    path("", APIRootView.as_view(), name="api-root"),
     path("admin/", admin.site.urls),
     path("api/", include("accounts.urls")),
 ]

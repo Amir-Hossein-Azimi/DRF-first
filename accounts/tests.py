@@ -37,6 +37,12 @@ class AccountAPITests(APITestCase):
         self.client.credentials(HTTP_AUTHORIZATION=f"Bearer {response.data['access']}")
         return response
 
+    def test_api_root_is_available(self):
+        response = self.client.get(reverse("api-root"))
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["endpoints"]["profile"], "/api/profile/")
+
     def test_register_creates_user_and_profile(self):
         response = self.register_user()
 
